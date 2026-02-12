@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>2024 Toyota Camry XSE - Vehicle Details</title>
+
+    <!-- Vehicle Meta Tags for VDP Detection -->
+    <meta property="og:type" content="product">
+    <meta property="product:price:amount" content="32995">
+    <meta property="product:price:currency" content="USD">
+    <meta name="vehicle:year" content="2024">
+    <meta name="vehicle:make" content="Toyota">
+    <meta name="vehicle:model" content="Camry">
+    <meta name="vehicle:trim" content="XSE">
+    <meta name="vehicle:vin" content="4T1K61AK5RU123456">
+    <meta name="vehicle:stock" content="TC24001">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: #f5f5f5;
+        }
+
+        header {
+            background: linear-gradient(135deg, #2c3e50 0%, #3498db 100%);
+            color: white;
+            padding: 15px 0;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .breadcrumb {
+            padding: 15px 0;
+            font-size: 0.9em;
+            color: #666;
+        }
+
+        .breadcrumb a {
+            color: #3498db;
+            text-decoration: none;
+        }
+
+        .breadcrumb a:hover {
+            text-decoration: underline;
+        }
+
+        .test-info {
+            background: #d1ecf1;
+            border: 2px solid #0c5460;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+
+        .test-info h3 {
+            color: #0c5460;
+            margin-bottom: 10px;
+        }
+
+        .test-info p {
+            color: #0c5460;
+            margin: 5px 0;
+        }
+
+        .vehicle-header {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .vehicle-title {
+            font-size: 2.5em;
+            color: #2c3e50;
+            margin-bottom: 10px;
+        }
+
+        .vehicle-price {
+            font-size: 2em;
+            color: #27ae60;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+
+        .vehicle-meta {
+            display: flex;
+            gap: 30px;
+            flex-wrap: wrap;
+            color: #666;
+            font-size: 1.1em;
+        }
+
+        .vehicle-meta span {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .vehicle-gallery {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .main-image {
+            width: 100%;
+            height: 500px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.5em;
+            margin-bottom: 20px;
+        }
+
+        .thumbnail-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+            gap: 15px;
+        }
+
+        .thumbnail {
+            height: 80px;
+            background: #e0e0e0;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+
+        .thumbnail:hover {
+            transform: scale(1.05);
+        }
+
+        .vehicle-details {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+
+        .details-section {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .details-section h2 {
+            color: #2c3e50;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #3498db;
+        }
+
+        .specs-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .spec-item {
+            padding: 15px;
+            background: #f8f9fa;
+            border-radius: 8px;
+        }
+
+        .spec-label {
+            font-weight: bold;
+            color: #666;
+            font-size: 0.9em;
+            margin-bottom: 5px;
+        }
+
+        .spec-value {
+            color: #2c3e50;
+            font-size: 1.1em;
+        }
+
+        .features-list {
+            list-style: none;
+            margin-top: 20px;
+        }
+
+        .features-list li {
+            padding: 10px 0;
+            border-bottom: 1px solid #e0e0e0;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .features-list li:before {
+            content: "✓";
+            color: #27ae60;
+            font-weight: bold;
+            font-size: 1.2em;
+        }
+
+        .action-buttons {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .btn {
+            padding: 15px 30px;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.1em;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-align: center;
+            text-decoration: none;
+            display: block;
+        }
+
+        .btn-primary {
+            background: #3498db;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #2980b9;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(52, 152, 219, 0.3);
+        }
+
+        .btn-secondary {
+            background: #27ae60;
+            color: white;
+        }
+
+        .btn-secondary:hover {
+            background: #229954;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(39, 174, 96, 0.3);
+        }
+
+        .contact-info {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 8px;
+            margin-top: 20px;
+        }
+
+        .contact-info h3 {
+            margin-bottom: 15px;
+            color: #2c3e50;
+        }
+
+        .contact-info p {
+            margin: 8px 0;
+            color: #666;
+        }
+
+        footer {
+            background: #2c3e50;
+            color: white;
+            text-align: center;
+            padding: 30px 20px;
+            margin-top: 60px;
+        }
+
+        @media (max-width: 768px) {
+            .vehicle-details {
+                grid-template-columns: 1fr;
+            }
+
+            .specs-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .main-image {
+                height: 300px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <div class="container">
+            <h1>🚗 Premium Auto Dealership</h1>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="breadcrumb">
+            <a href="#">Home</a> / <a href="#">Inventory</a> / <a href="#">Toyota</a> / <strong>2024 Camry XSE</strong>
+        </div>
+
+        <div class="test-info">
+            <h3>📋 Test Page Information</h3>
+            <p><strong>Page Type:</strong> VDP (Vehicle Details Page)</p>
+            <p><strong>Expected Chatbot Behavior:</strong> Bottom input bar should appear with vehicle details
+                pre-filled</p>
+            <p><strong>Chatbot Features:</strong> Vehicle-specific inquiries, test drive scheduling, price negotiation
+            </p>
+            <p><strong>Detection Method:</strong> Meta tags and page structure indicate this is a VDP</p>
+        </div>
+
+        <div class="vehicle-header">
+            <h1 class="vehicle-title">2024 Toyota Camry XSE</h1>
+            <div class="vehicle-price">$32,995</div>
+            <div class="vehicle-meta">
+                <span>📅 <strong>Year:</strong> 2024</span>
+                <span>🏭 <strong>Make:</strong> Toyota</span>
+                <span>🚗 <strong>Model:</strong> Camry XSE</span>
+                <span>📊 <strong>Mileage:</strong> 1,245 mi</span>
+                <span>🔢 <strong>Stock:</strong> TC24001</span>
+            </div>
+        </div>
+
+        <div class="vehicle-gallery">
+            <div class="main-image">
+                🚗 Vehicle Image Placeholder
+            </div>
+            <div class="thumbnail-grid">
+                <div class="thumbnail"></div>
+                <div class="thumbnail"></div>
+                <div class="thumbnail"></div>
+                <div class="thumbnail"></div>
+                <div class="thumbnail"></div>
+                <div class="thumbnail"></div>
+            </div>
+        </div>
+
+        <div class="vehicle-details">
+            <div>
+                <div class="details-section">
+                    <h2>Vehicle Specifications</h2>
+                    <div class="specs-grid">
+                        <div class="spec-item">
+                            <div class="spec-label">VIN</div>
+                            <div class="spec-value">4T1K61AK5RU123456</div>
+                        </div>
+                        <div class="spec-item">
+                            <div class="spec-label">Stock Number</div>
+                            <div class="spec-value">TC24001</div>
+                        </div>
+                        <div class="spec-item">
+                            <div class="spec-label">Exterior Color</div>
+                            <div class="spec-value">Celestial Silver</div>
+                        </div>
+                        <div class="spec-item">
+                            <div class="spec-label">Interior Color</div>
+                            <div class="spec-value">Black Leather</div>
+                        </div>
+                        <div class="spec-item">
+                            <div class="spec-label">Engine</div>
+                            <div class="spec-value">2.5L 4-Cylinder</div>
+                        </div>
+                        <div class="spec-item">
+                            <div class="spec-label">Transmission</div>
+                            <div class="spec-value">8-Speed Automatic</div>
+                        </div>
+                        <div class="spec-item">
+                            <div class="spec-label">Drivetrain</div>
+                            <div class="spec-value">Front-Wheel Drive</div>
+                        </div>
+                        <div class="spec-item">
+                            <div class="spec-label">Fuel Type</div>
+                            <div class="spec-value">Gasoline</div>
+                        </div>
+                        <div class="spec-item">
+                            <div class="spec-label">MPG City</div>
+                            <div class="spec-value">28 mpg</div>
+                        </div>
+                        <div class="spec-item">
+                            <div class="spec-label">MPG Highway</div>
+                            <div class="spec-value">39 mpg</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="details-section" style="margin-top: 30px;">
+                    <h2>Key Features</h2>
+                    <ul class="features-list">
+                        <li>Adaptive Cruise Control</li>
+                        <li>Lane Departure Warning</li>
+                        <li>Blind Spot Monitoring</li>
+                        <li>Apple CarPlay & Android Auto</li>
+                        <li>Premium Audio System</li>
+                        <li>Heated & Ventilated Seats</li>
+                        <li>Sunroof/Moonroof</li>
+                        <li>Wireless Charging</li>
+                        <li>LED Headlights</li>
+                        <li>Backup Camera</li>
+                        <li>Keyless Entry & Start</li>
+                        <li>Dual-Zone Climate Control</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div>
+                <div class="details-section">
+                    <h2>Take Action</h2>
+                    <div class="action-buttons">
+                        <button class="btn btn-primary">Schedule Test Drive</button>
+                        <button class="btn btn-secondary">Get Pre-Approved</button>
+                        <button class="btn btn-primary">Calculate Payment</button>
+                        <button class="btn btn-secondary">Contact Dealer</button>
+                    </div>
+
+                    <div class="contact-info">
+                        <h3>Contact Information</h3>
+                        <p><strong>📞 Phone:</strong> (555) 123-4567</p>
+                        <p><strong>📧 Email:</strong> sales@premiumauto.com</p>
+                        <p><strong>📍 Location:</strong> 123 Auto Plaza Dr</p>
+                        <p><strong>🕒 Hours:</strong> Mon-Sat 9AM-8PM</p>
+                    </div>
+                </div>
+
+                <div class="details-section" style="margin-top: 30px;">
+                    <h2>Vehicle History</h2>
+                    <ul class="features-list">
+                        <li>Clean CARFAX Report</li>
+                        <li>One Previous Owner</li>
+                        <li>No Accidents Reported</li>
+                        <li>Regular Maintenance Records</li>
+                        <li>Factory Warranty Remaining</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 Premium Auto Dealership. All rights reserved.</p>
+            <p style="margin-top: 10px; opacity: 0.8;">VDP Test Page for Chatbot Integration</p>
+        </div>
+    </footer>
+
+    <!-- Chatbot Embed Script -->
+    <script type="text/javascript" src="https://51b3-182-70-240-84.ngrok-free.app/dealer/test/2/chatbot" defer></script>
+    <!-- Chatbot Embed Script -->
+    <!-- <script>
+        window.CHATBOT_TEST_CONFIG = {
+            apiBaseUrl: "https://51b3-182-70-240-84.ngrok-free.app",
+            dealerName: "test",
+            dealerId: "2",
+            apiUrl: "https://51b3-182-70-240-84.ngrok-free.app/dealer/test/2/chatbot"
+        };
+    </script>
+    <script src="./public/embedChatbot.js"></script> -->
+</body>
+
+</html>
